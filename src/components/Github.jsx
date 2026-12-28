@@ -30,12 +30,12 @@ const LANGUAGE_COLORS = {
 };
 
 export default function Github() {
-  const { profile, repos, loading, error } = useGithubProfile(GITHUB_USERNAME);
+  const { profile, repos, loading, error, isCached } = useGithubProfile(GITHUB_USERNAME);
   const [failedAvatarUrl, setFailedAvatarUrl] = useState(null);
 
   const username = profile?.username ?? GITHUB_USERNAME;
   const bio = profile?.bio ?? "";
-  const avatarUrl = profile?.avatarUrl ?? null;
+  const avatarUrl = profile?.avatarUrl ?? `https://github.com/${username}.png`;
   const profileUrl = profile?.profileUrl ?? GITHUB_PROFILE_URL;
   const showAvatar = !loading && Boolean(avatarUrl) && failedAvatarUrl !== avatarUrl;
 
@@ -105,20 +105,27 @@ export default function Github() {
                   {error}
                 </p>
               ) : profile ? (
-                <div className="flex flex-wrap justify-center sm:justify-start gap-4 text-sm">
-                  <span className="flex items-center gap-1.5 text-surface-400 light:text-surface-600">
-                    <BookOpen size={14} className="text-primary-400" />
-                    <strong className="text-surface-200 light:text-surface-800">{profile.publicRepos}</strong> repos
-                  </span>
-                  <span className="flex items-center gap-1.5 text-surface-400 light:text-surface-600">
-                    <Users size={14} className="text-primary-400" />
-                    <strong className="text-surface-200 light:text-surface-800">{profile.followers}</strong> followers
-                  </span>
-                  <span className="flex items-center gap-1.5 text-surface-400 light:text-surface-600">
-                    <Users size={14} className="text-primary-400" />
-                    <strong className="text-surface-200 light:text-surface-800">{profile.following}</strong> following
-                  </span>
-                </div>
+                <>
+                  <div className="flex flex-wrap justify-center sm:justify-start gap-4 text-sm">
+                    <span className="flex items-center gap-1.5 text-surface-400 light:text-surface-600">
+                      <BookOpen size={14} className="text-primary-400" />
+                      <strong className="text-surface-200 light:text-surface-800">{profile.publicRepos}</strong> repos
+                    </span>
+                    <span className="flex items-center gap-1.5 text-surface-400 light:text-surface-600">
+                      <Users size={14} className="text-primary-400" />
+                      <strong className="text-surface-200 light:text-surface-800">{profile.followers}</strong> followers
+                    </span>
+                    <span className="flex items-center gap-1.5 text-surface-400 light:text-surface-600">
+                      <Users size={14} className="text-primary-400" />
+                      <strong className="text-surface-200 light:text-surface-800">{profile.following}</strong> following
+                    </span>
+                  </div>
+                  {error && isCached ? (
+                    <p className="mt-2 text-xs text-surface-500 light:text-surface-500">
+                      Showing saved GitHub data. {error}
+                    </p>
+                  ) : null}
+                </>
               ) : null}
             </div>
 
@@ -146,18 +153,7 @@ export default function Github() {
             <div className="col-span-full p-6 rounded-2xl card-dark text-center text-sm text-surface-400 light:text-surface-600">
               Loading repositories...
             </div>
-          ) : error && repos.length === 0 ? (
-            <div
-              role={profile ? "alert" : undefined}
-              className="col-span-full p-6 rounded-2xl card-dark text-center text-sm text-red-400 light:text-red-600"
-            >
-              Unable to load repositories.{profile ? ` ${error}` : ""}
-            </div>
-          ) : repos.length === 0 ? (
-            <div className="col-span-full p-6 rounded-2xl card-dark text-center text-sm text-surface-400 light:text-surface-600">
-              No public repositories found.
-            </div>
-          ) : (
+          ) : repos.length > 0 ? (
             repos.map((repo, index) => (
               <motion.a
                 key={repo.id}
@@ -216,6 +212,37 @@ export default function Github() {
                 </div>
               </motion.a>
             ))
+          ) : error && !profile ? (
+            <div className="col-span-full p-6 rounded-2xl card-dark text-center text-sm text-surface-400 light:text-surface-600">
+              Repositories are temporarily unavailable.{" "}
+              <a
+                href={`${profileUrl}?tab=repositories`}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-primary-400 hover:text-primary-300 transition-colors underline underline-offset-4"
+              >
+                View repositories on GitHub →
+              </a>
+            </div>
+          ) : error ? (
+            <div
+              role="alert"
+              className="col-span-full p-6 rounded-2xl card-dark text-center text-sm text-surface-400 light:text-surface-600"
+            >
+              <p className="text-red-400 light:text-red-600 mb-2">{error}</p>
+              <a
+                href={`${profileUrl}?tab=repositories`}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-primary-400 hover:text-primary-300 transition-colors underline underline-offset-4"
+              >
+                View repositories on GitHub →
+              </a>
+            </div>
+          ) : (
+            <div className="col-span-full p-6 rounded-2xl card-dark text-center text-sm text-surface-400 light:text-surface-600">
+              No public repositories found.
+            </div>
           )}
         </div>
       </div>
