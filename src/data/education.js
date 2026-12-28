@@ -28,7 +28,7 @@ export const education = [
     degree: "Higher Secondary Education (Class XII)",
     institution: "Patna Vivakanada Sikshaniketan (H.S.)",
     location: "West Bengal, India",
-    duration: "2020 — 2022",
+    duration: "2022 — 2024",
     description:
       "Completed higher secondary education with a focus on Science stream (Physics, Chemistry, Mathematics).",
     coursework: ["Physics", "Chemistry", "Mathematics", "Computer Science"],
@@ -39,7 +39,7 @@ export const education = [
     degree: "Secondary Education (Class X)",
     institution: "Patna Vivakanada Sikshaniketan (H.S.)",
     location: "West Bengal, India",
-    duration: "2020",
+    duration: "2022",
     description: "Completed secondary education with excellent academic record.",
     coursework: [],
     achievements: ["Strong academic foundation"],

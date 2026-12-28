@@ -1,3 +1,5 @@
+import { GITHUB_PROFILE_URL } from "./github";
+
 export const personalInfo = {
   name: "Arghya Bera",
   firstName: "Arghya",
@@ -19,7 +21,7 @@ technologies, solving algorithmic challenges, or collaborating on open-source pr
   department: "Computer Science & Engineering",
   location: "West Bengal, India",
   email: "arghyabera007@gmail.com",
-  github: "https://github.com/arghyabera007-hue",
+  github: GITHUB_PROFILE_URL,
   linkedin: "https://www.linkedin.com/in/arghya-bera-02538a31b/",
   resumeUrl: "/resume.pdf",
 

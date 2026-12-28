@@ -1,3 +1,5 @@
+import { GITHUB_USERNAME } from "./github";
+
 export const projects = [
   {
     id: 1,
@@ -13,7 +15,7 @@ export const projects = [
       "Admin dashboard",
       "Email notifications",
     ],
-    github: "https://github.com/arghyabera007-hue/exam-registration",
+    github: `https://github.com/${GITHUB_USERNAME}/exam-registration`,
     liveDemo: "#",
     featured: true,
   },
@@ -31,7 +33,7 @@ export const projects = [
       "Location-based organization",
       "Batch processing support",
     ],
-    github: "https://github.com/arghyabera007-hue/image-metadata-classifier",
+    github: `https://github.com/${GITHUB_USERNAME}/image-metadata-classifier`,
     liveDemo: "",
     featured: true,
   },
@@ -49,7 +51,7 @@ export const projects = [
       "Contact form",
       "SEO optimized",
     ],
-    github: "https://github.com/arghyabera007-hue/portfolio",
+    github: `https://github.com/${GITHUB_USERNAME}/My-Portfolio`,
     liveDemo: "#",
     featured: true,
   },
@@ -67,8 +69,42 @@ export const projects = [
       "Weather alerts",
       "Responsive UI",
     ],
-    github: "https://github.com/arghyabera007-hue/weather-dashboard",
+    github: `https://github.com/${GITHUB_USERNAME}/weather-dashboard`,
     liveDemo: "#",
     featured: false,
+  },
+  {
+    id: 5,
+    title: "To-Do Task Manager",
+    description:
+      "A fast, responsive mobile task management application built with Flutter and Dart. Helps users track, organize, and complete daily tasks with a streamlined UI.",
+    image: "/images/project-todo.jpg",
+    technologies: ["Flutter", "Dart", "Mobile", "State Management"],
+    features: [
+      "Task creation & deletion",
+      "Interactive completion status",
+      "Smooth mobile animations",
+      "Persistent task storage",
+    ],
+    github: `https://github.com/${GITHUB_USERNAME}/To_Do`,
+    liveDemo: "",
+    featured: true,
+  },
+  {
+    id: 6,
+    title: "LeetCode & Competitive Programming",
+    description:
+      "A comprehensive repository of algorithmic problem solutions in Java and Python, focusing on optimal time and space complexity across diverse data structures.",
+    image: "/images/project-dsa.jpg",
+    technologies: ["Java", "Data Structures", "Algorithms", "Competitive Programming"],
+    features: [
+      "Extensive LeetCode solutions",
+      "Time & space complexity analysis",
+      "Arrays, Trees, Graphs, Dynamic Programming",
+      "Interview prep algorithms",
+    ],
+    github: `https://github.com/${GITHUB_USERNAME}/Leetcode_Compeitive_Programing-`,
+    liveDemo: "",
+    featured: true,
   },
 ];
