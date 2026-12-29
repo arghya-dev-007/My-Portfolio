@@ -1,84 +1,69 @@
 import { motion } from "framer-motion";
+import { ArrowRight } from "lucide-react";
 import { personalInfo } from "../data/personalInfo";
+
+const EASE_OUT_QUART = [0.22, 1, 0.36, 1];
 
 export default function Hero() {
   return (
     <section
       id="home"
-      className="relative min-h-screen flex items-center overflow-hidden"
+      className="relative min-h-[min(100vh,900px)] flex items-center pt-28 pb-16 md:pt-32 md:pb-24"
     >
-      {/* Background decoration */}
-      <div className="absolute inset-0 -z-10">
-        <div className="absolute top-1/4 -left-32 w-96 h-96 bg-primary-500/10 rounded-full blur-[128px]" />
-        <div className="absolute bottom-1/4 -right-32 w-96 h-96 bg-primary-600/8 rounded-full blur-[128px]" />
-        {/* Grid pattern */}
-        <div
-          className="absolute inset-0 opacity-[0.03]"
-          style={{
-            backgroundImage: `radial-gradient(circle, currentColor 1px, transparent 1px)`,
-            backgroundSize: "40px 40px",
-          }}
-        />
-      </div>
-
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 md:py-0 w-full">
-        <div className="grid md:grid-cols-2 gap-12 items-center">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
+        <div className="grid md:grid-cols-[minmax(0,1.2fr)_minmax(0,0.8fr)] gap-10 lg:gap-16 items-center">
           {/* Left — Text Content */}
           <motion.div
-            initial={{ opacity: 0, x: -40 }}
-            animate={{ opacity: 1, x: 0 }}
-            transition={{ duration: 0.7, ease: "easeOut" }}
+            initial={{ opacity: 0, y: 16 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.45, ease: EASE_OUT_QUART }}
           >
+            <p className="font-mono text-xs text-surface-400 light:text-surface-600 mb-4">
+              {personalInfo.university} · {personalInfo.location}
+            </p>
 
-            <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold leading-tight mb-4">
-              <span className="text-surface-200 light:text-surface-800">Hi, I&apos;m </span>
-              <span className="gradient-text">{personalInfo.name}</span>
+            <h1 className="font-display text-4xl sm:text-5xl lg:text-6xl font-semibold leading-[1.06] tracking-[-0.03em] text-surface-100 light:text-surface-950">
+              {personalInfo.name}
             </h1>
 
-            <p className="text-lg md:text-xl text-primary-400 font-medium mb-4">
+            <p className="text-lg md:text-xl text-primary-400 light:text-primary-600 font-medium mt-3 leading-snug">
               {personalInfo.role}
             </p>
 
-            <p className="text-surface-400 light:text-surface-700 text-base md:text-lg leading-relaxed mb-8 max-w-lg">
+            <p className="text-surface-400 light:text-surface-600 text-base md:text-lg leading-relaxed mt-5 max-w-[36rem]">
               {personalInfo.bio}
             </p>
 
+            <div className="mt-8 flex flex-wrap items-center gap-3">
+              <a href="#projects" className="btn-primary">
+                <span>View projects</span>
+                <ArrowRight size={16} strokeWidth={1.5} />
+              </a>
+              <a href="#contact" className="btn-secondary">
+                Get in touch
+              </a>
+            </div>
           </motion.div>
 
-          {/* Right — Profile Photo */}
+          {/* Right — Profile Photo (visible on all viewports) */}
           <motion.div
-            initial={{ opacity: 0, x: 40 }}
-            animate={{ opacity: 1, x: 0 }}
-            transition={{ duration: 0.7, delay: 0.3, ease: "easeOut" }}
-            className="hidden md:flex justify-center items-center"
+            initial={{ opacity: 0, y: 16 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.45, delay: 0.1, ease: EASE_OUT_QUART }}
+            className="flex justify-start md:justify-end"
           >
-            <motion.div
-              whileHover={{ scale: 1.03 }}
-              transition={{ type: "spring", stiffness: 200 }}
-              className="relative overflow-hidden shadow-2xl rounded-2xl"
-              style={{
-                width: "360px",
-                height: "480px",
-                aspectRatio: "3 / 4",
-                background: "linear-gradient(135deg, #6366f1, #8b5cf6, #06b6d4)",
-                padding: "3px",
-                marginTop: "-24px",
-              }}
-            >
-              <div className="rounded-2xl overflow-hidden w-full h-full">
+            <div className="p-2 rounded-2xl card-dark w-full max-w-[240px] sm:max-w-[280px] lg:max-w-[340px]">
+              <div className="rounded-lg overflow-hidden aspect-[3/4] w-full bg-surface-800 light:bg-surface-100">
                 <img
                   src="/images/profile.jpg"
                   alt={personalInfo.name}
-                  className="w-full h-full object-cover"
-                  style={{ objectPosition: "center 25%" }}
+                  className="w-full h-full object-cover object-[center_25%]"
                 />
               </div>
-            </motion.div>
+            </div>
           </motion.div>
         </div>
       </div>
-
-
     </section>
   );
 }

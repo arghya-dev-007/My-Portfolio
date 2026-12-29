@@ -8,54 +8,35 @@ import {
 
 export const skillCategories = [
   {
-    title: "Programming Languages",
+    title: "Languages",
     icon: Code2,
-    skills: [
-      { name: "Java", icon: "☕" },
-      { name: "Python", icon: "🐍" },
-      { name: "JavaScript", icon: "⚡" },
-      { name: "C/C++", icon: "⚙️" },
-    ],
+    skills: ["Java", "Python", "JavaScript", "C/C++"],
   },
   {
     title: "Web Development",
     icon: Globe,
-    skills: [
-      { name: "HTML", icon: "🌐" },
-      { name: "CSS", icon: "🎨" },
-      { name: "JavaScript", icon: "⚡" },
-      { name: "React", icon: "⚛️" },
-      { name: "Tailwind CSS", icon: "💨" },
-    ],
+    skills: ["HTML", "CSS", "React", "Tailwind CSS"],
   },
   {
-    title: "Database",
+    title: "Databases",
     icon: Database,
-    skills: [
-      { name: "MongoDB", icon: "🍃" },
-      { name: "SQL", icon: "🗄️" },
-    ],
+    skills: ["MongoDB", "SQL"],
   },
   {
-    title: "Tools & Technologies",
+    title: "Tools",
     icon: Wrench,
-    skills: [
-      { name: "Git", icon: "🔀" },
-      { name: "GitHub", icon: "🐙" },
-      { name: "VS Code", icon: "📝" },
-      { name: "Linux", icon: "🐧" },
-    ],
+    skills: ["Git", "GitHub", "VS Code", "Linux"],
   },
   {
-    title: "Core Concepts",
+    title: "Core CS",
     icon: Brain,
     skills: [
-      { name: "Data Structures & Algorithms", icon: "🧮" },
-      { name: "Object-Oriented Programming", icon: "🏗️" },
-      { name: "DBMS", icon: "💾" },
-      { name: "Computer Networks", icon: "🌍" },
-      { name: "Operating Systems", icon: "🖥️" },
-      { name: "Software Engineering", icon: "📐" },
+      "Data Structures & Algorithms",
+      "Object-Oriented Programming",
+      "DBMS",
+      "Computer Networks",
+      "Operating Systems",
+      "Software Engineering",
     ],
   },
 ];

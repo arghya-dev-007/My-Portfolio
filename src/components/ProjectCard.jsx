@@ -3,178 +3,93 @@ import { ExternalLink } from "lucide-react";
 import { GithubIcon } from "./Icons";
 import { GITHUB_PROFILE_URL } from "../data/github";
 
+const EASE = [0.22, 1, 0.36, 1];
+
 export default function ProjectCard({ project, index }) {
   const githubUrl = project.github || GITHUB_PROFILE_URL;
-
-  const handleCardClick = (e) => {
-    // If the click originated from an explicit link or button with its own handler, let it handle it
-    if (e.target.closest("a") || e.target.closest("button")) {
-      return;
-    }
-    if (githubUrl) {
-      window.open(githubUrl, "_blank", "noopener,noreferrer");
-    }
-  };
-
-  const handleKeyDown = (e) => {
-    if ((e.key === "Enter" || e.key === " ") && !e.target.closest("a") && !e.target.closest("button")) {
-      e.preventDefault();
-      if (githubUrl) {
-        window.open(githubUrl, "_blank", "noopener,noreferrer");
-      }
-    }
-  };
+  const hasLiveDemo = Boolean(project.liveDemo && project.liveDemo !== "#");
+  const indexLabel = String(index + 1).padStart(2, "0");
 
   return (
-    <motion.div
-      role="link"
-      tabIndex={0}
-      onClick={handleCardClick}
-      onKeyDown={handleKeyDown}
-      initial={{ opacity: 0, y: 30 }}
+    <motion.article
+      initial={{ opacity: 0, y: 12 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: "-30px" }}
-      transition={{ duration: 0.4, delay: index * 0.1 }}
-      whileHover={{ y: -6 }}
-      className="group rounded-2xl card-dark overflow-hidden hover:border-primary-500/40 hover:shadow-2xl hover:shadow-primary-500/10 transition-all duration-300 cursor-pointer flex flex-col justify-between"
-      aria-label={`Open ${project.title} on GitHub`}
+      transition={{ duration: 0.4, delay: Math.min(index, 5) * 0.05, ease: EASE }}
+      className="card-dark rounded-xl p-6 flex flex-col h-full group hover:border-[rgba(238,240,245,0.18)] light:hover:border-[rgba(17,24,39,0.2)] transition-colors"
     >
-      {/* Project Image */}
-      <div className="relative h-48 overflow-hidden bg-surface-800 light:bg-surface-100">
-        <div className="absolute inset-0 bg-gradient-to-br from-primary-500/20 to-primary-700/20 flex items-center justify-center">
-          <div className="text-6xl opacity-30 group-hover:scale-110 transition-transform duration-500">
-            💻
-          </div>
-        </div>
-
-        {/* GitHub badge */}
-        {project.github && (
-          <div className="absolute top-3 right-3 z-10 flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-surface-900/80 light:bg-white/90 backdrop-blur-md border border-white/10 light:border-black/10 text-xs font-medium text-surface-300 light:text-surface-700 group-hover:text-primary-400 group-hover:border-primary-500/40 transition-colors shadow-sm">
-            <GithubIcon size={13} />
-            <span>GitHub</span>
-          </div>
+      {/* Index row */}
+      <div className="flex items-center justify-between gap-3 mb-4">
+        <span className="font-mono text-xs tabular-nums text-surface-500 light:text-surface-600">
+          {indexLabel}
+        </span>
+        {project.featured && (
+          <span className="font-mono text-xs text-surface-500 light:text-surface-600">
+            Featured
+          </span>
         )}
-
-        {/* Overlay on hover */}
-        <div className="absolute inset-0 bg-surface-950/70 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center gap-3">
-          {project.github && (
-            <motion.a
-              whileHover={{ scale: 1.05 }}
-              whileTap={{ scale: 0.95 }}
-              href={project.github}
-              target="_blank"
-              rel="noopener noreferrer"
-              onClick={(e) => e.stopPropagation()}
-              className="flex items-center gap-2 px-4 py-2 rounded-xl bg-primary-600 text-white font-medium text-xs hover:bg-primary-500 transition-colors shadow-lg shadow-primary-500/30 backdrop-blur-sm"
-              aria-label={`View ${project.title} on GitHub`}
-            >
-              <GithubIcon size={16} />
-              <span>View GitHub</span>
-            </motion.a>
-          )}
-          {project.liveDemo && project.liveDemo !== "#" && (
-            <motion.a
-              whileHover={{ scale: 1.05 }}
-              whileTap={{ scale: 0.95 }}
-              href={project.liveDemo}
-              target="_blank"
-              rel="noopener noreferrer"
-              onClick={(e) => e.stopPropagation()}
-              className="flex items-center gap-2 px-4 py-2 rounded-xl bg-white/10 text-white font-medium text-xs hover:bg-white/20 transition-colors backdrop-blur-sm border border-white/10"
-              aria-label={`View ${project.title} live demo`}
-            >
-              <ExternalLink size={14} />
-              <span>Live Demo</span>
-            </motion.a>
-          )}
-        </div>
       </div>
 
-      {/* Content */}
-      <div className="p-6 flex-1 flex flex-col justify-between">
-        <div>
-          <h3 className="text-lg font-bold text-surface-100 light:text-surface-800 mb-2 group-hover:text-primary-400 transition-colors">
-            <a
-              href={githubUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              onClick={(e) => e.stopPropagation()}
-              className="inline-flex items-center gap-2 hover:underline"
-            >
-              <span>{project.title}</span>
-              <ExternalLink size={15} className="opacity-0 -translate-x-1 group-hover:opacity-100 group-hover:translate-x-0 transition-all duration-200 text-primary-400 shrink-0" />
-            </a>
-          </h3>
+      {/* Title & description */}
+      <h3 className="font-display text-lg font-medium text-surface-100 light:text-surface-900 mb-2 leading-snug">
+        <a
+          href={githubUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="inline-flex items-start gap-1.5 hover:text-primary-400 light:hover:text-primary-600 transition-colors"
+        >
+          <span>{project.title}</span>
+          <ExternalLink
+            size={14}
+            strokeWidth={1.5}
+            className="mt-1 shrink-0 text-surface-500 light:text-surface-600 group-hover:text-primary-400 light:group-hover:text-primary-600 transition-colors"
+            aria-hidden="true"
+          />
+        </a>
+      </h3>
 
-          <p className="text-sm text-surface-400 light:text-surface-600 leading-relaxed mb-4 line-clamp-3">
-            {project.description}
-          </p>
+      <p className="text-sm text-surface-400 light:text-surface-600 leading-relaxed mb-5">
+        {project.description}
+      </p>
 
-          {/* Tech tags */}
-          <div className="flex flex-wrap gap-2 mb-4">
-            {project.technologies.map((tech) => (
-              <span
-                key={tech}
-                className="px-2.5 py-1 text-xs font-medium rounded-md bg-primary-500/10 text-primary-400 border border-primary-500/20"
-              >
-                {tech}
-              </span>
-            ))}
-          </div>
-
-          {/* Key Features */}
-          {project.features && project.features.length > 0 && (
-            <div className="pt-4 border-t border-surface-800 light:border-surface-200">
-              <p className="text-xs font-semibold text-surface-500 uppercase tracking-wider mb-2">
-                Key Features
-              </p>
-              <ul className="space-y-1">
-                {project.features.slice(0, 3).map((feature) => (
-                  <li
-                    key={feature}
-                    className="text-xs text-surface-400 light:text-surface-600 flex items-center gap-2"
-                  >
-                    <span className="w-1 h-1 rounded-full bg-primary-400 shrink-0" />
-                    {feature}
-                  </li>
-                ))}
-              </ul>
-            </div>
-          )}
-        </div>
-
-        {/* Links */}
-        <div className="flex items-center justify-between gap-3 mt-4 pt-4 border-t border-surface-800 light:border-surface-200">
-          {project.github && (
-            <a
-              href={project.github}
-              target="_blank"
-              rel="noopener noreferrer"
-              onClick={(e) => e.stopPropagation()}
-              className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-medium text-surface-300 light:text-surface-700 hover:text-primary-400 light:hover:text-primary-600 transition-colors"
-            >
-              <GithubIcon size={14} />
-              <span>View on GitHub</span>
-            </a>
-          )}
-          {project.liveDemo && project.liveDemo !== "#" ? (
-            <a
-              href={project.liveDemo}
-              target="_blank"
-              rel="noopener noreferrer"
-              onClick={(e) => e.stopPropagation()}
-              className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-medium text-surface-400 light:text-surface-600 hover:text-primary-400 transition-colors"
-            >
-              <ExternalLink size={14} />
-              <span>Live Demo</span>
-            </a>
-          ) : (
-            <span className="text-xs text-surface-500 light:text-surface-400 flex items-center gap-1">
-              Click card to open ↗
-            </span>
-          )}
-        </div>
+      {/* Tech tags */}
+      <div className="flex flex-wrap gap-1.5 mb-5">
+        {project.technologies.map((tech) => (
+          <span
+            key={tech}
+            className="font-mono text-xs px-2.5 py-1 rounded-md bg-surface-800/80 light:bg-surface-100 border border-[rgba(238,240,245,0.08)] light:border-[rgba(17,24,39,0.08)] text-surface-300 light:text-surface-700"
+          >
+            {tech}
+          </span>
+        ))}
       </div>
-    </motion.div>
+
+      {/* Footer links */}
+      <div className="mt-auto pt-4 border-t border-[rgba(238,240,245,0.08)] light:border-[rgba(17,24,39,0.08)] flex items-center gap-5">
+        <a
+          href={githubUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="inline-flex items-center gap-1.5 py-1 text-sm font-medium text-surface-300 light:text-surface-700 hover:text-primary-400 light:hover:text-primary-600 transition-colors"
+          aria-label={`View ${project.title} source code on GitHub`}
+        >
+          <GithubIcon size={15} />
+          <span>Code</span>
+        </a>
+
+        {hasLiveDemo && (
+          <a
+            href={project.liveDemo}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-1.5 py-1 text-sm font-medium text-surface-400 light:text-surface-600 hover:text-primary-400 light:hover:text-primary-600 transition-colors"
+            aria-label={`View ${project.title} live demo`}
+          >
+            <ExternalLink size={14} strokeWidth={1.5} aria-hidden="true" />
+            <span>Live</span>
+          </a>
+        )}
+      </div>
+    </motion.article>
   );
 }

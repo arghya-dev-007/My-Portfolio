@@ -1,13 +1,17 @@
 import { useEffect, useState } from "react";
 import { ThemeContext } from "./ThemeContextCore";
 
-export function ThemeProvider({ children }) {
-  const [theme, setTheme] = useState(() => {
-    if (typeof window !== "undefined") {
-      return localStorage.getItem("portfolio-theme") || "dark";
-    }
+function readInitialTheme() {
+  if (typeof window === "undefined") return "dark";
+  try {
+    return localStorage.getItem("portfolio-theme") === "light" ? "light" : "dark";
+  } catch {
     return "dark";
-  });
+  }
+}
+
+export function ThemeProvider({ children }) {
+  const [theme, setTheme] = useState(readInitialTheme);
 
   useEffect(() => {
     const root = document.documentElement;
@@ -18,7 +22,11 @@ export function ThemeProvider({ children }) {
       root.classList.add("dark");
       root.classList.remove("light");
     }
-    localStorage.setItem("portfolio-theme", theme);
+    try {
+      localStorage.setItem("portfolio-theme", theme);
+    } catch {
+      // Ignore storage errors (e.g. privacy mode)
+    }
   }, [theme]);
 
   const toggleTheme = () => {

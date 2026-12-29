@@ -4,18 +4,10 @@ export const personalInfo = {
   name: "Arghya Bera",
   firstName: "Arghya",
   lastName: "Bera",
-  role: "Computer Science Student & Aspiring Software Developer",
-  tagline: "Building the future, one line of code at a time.",
-  bio: `I am a passionate Computer Science student who enjoys solving problems, 
-building software, learning new technologies, and working on real-world projects. 
-Currently pursuing B.Tech in Computer Science & Engineering, I focus on developing 
-clean, efficient, and impactful solutions.`,
-  aboutBio: `I'm a driven Computer Science & Engineering student at Adamas University 
-with a deep curiosity for how software shapes the world around us. My journey in tech 
-started with simple curiosity and has grown into a genuine passion for building meaningful 
-applications. I believe in writing clean code, continuous learning, and contributing to 
-projects that make a difference. When I'm not coding, you'll find me exploring new 
-technologies, solving algorithmic challenges, or collaborating on open-source projects.`,
+  role: "Computer Science Student & Software Developer",
+  tagline: "Focused on clean code, web applications, and algorithmic problem solving.",
+  bio: `Computer Science & Engineering student at Adamas University building full-stack web apps, Python utilities, and practicing data structures and algorithms.`,
+  aboutBio: `I study Computer Science & Engineering at Adamas University, where I focus on software engineering fundamentals, web development, and algorithmic problem solving. I prefer straightforward architecture, readable code, and learning by shipping small working projects.`,
   university: "Adamas University",
   degree: "B.Tech",
   department: "Computer Science & Engineering",

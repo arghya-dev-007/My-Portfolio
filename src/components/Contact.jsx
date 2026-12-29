@@ -7,11 +7,13 @@ import {
   CheckCircle,
   AlertCircle,
   RefreshCw,
+  Loader2,
 } from "lucide-react";
 import { GithubIcon, LinkedinIcon } from "./Icons";
 import SectionHeading from "./SectionHeading";
 import { personalInfo } from "../data/personalInfo";
-import RadialRevealButton from "./RadialRevealButton";
+
+const EASE = [0.22, 1, 0.36, 1];
 
 export default function Contact() {
   const [formData, setFormData] = useState({
@@ -76,7 +78,7 @@ export default function Contact() {
     // Anti-spam honeypot detection
     if (formData._gotcha) {
       setStatus("success");
-      setStatusMessage("Thank you! Your message has been sent successfully.");
+      setStatusMessage("Your message has been sent.");
       setFormData({ name: "", email: "", message: "", _gotcha: "" });
       setTimeout(() => {
         setStatus("idle");
@@ -104,7 +106,7 @@ export default function Contact() {
 
       if (response.ok) {
         setStatus("success");
-        setStatusMessage("Thank you! Your message has been sent. I'll get back to you soon.");
+        setStatusMessage("Your message has been sent. I will get back to you soon.");
         setFormData({ name: "", email: "", message: "", _gotcha: "" });
         setErrors({});
         setTimeout(() => {
@@ -125,7 +127,7 @@ export default function Contact() {
     } catch (err) {
       console.error("Contact form error:", err);
       setStatus("error");
-      setStatusMessage("Network error. Please check your internet connection and try again.");
+      setStatusMessage("Network error. Check your connection and try again.");
     }
   };
 
@@ -139,7 +141,7 @@ export default function Contact() {
     {
       icon: GithubIcon,
       label: "GitHub",
-      value: "View Profile",
+      value: "View profile",
       href: personalInfo.github,
     },
     {
@@ -157,27 +159,30 @@ export default function Contact() {
   ];
 
   const inputClasses = (field) =>
-    `w-full px-4 py-3 rounded-xl bg-surface-800/60 light:bg-surface-50 border text-surface-200 light:text-surface-800 placeholder-surface-500 light:placeholder-surface-400 focus:outline-none focus:ring-2 focus:ring-primary-500/50 transition-colors disabled:opacity-60 disabled:cursor-not-allowed ${
+    `w-full px-4 py-2.5 rounded-lg bg-surface-900 light:bg-white border text-sm text-surface-100 light:text-surface-900 placeholder:text-surface-500 light:placeholder:text-surface-600 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-400 light:focus-visible:ring-primary-600 transition-colors disabled:opacity-60 disabled:cursor-not-allowed ${
       errors[field]
-        ? "border-red-500/50"
-        : "border-surface-700/50 light:border-surface-200 focus:border-primary-500/50"
+        ? "border-red-500/60 light:border-red-500"
+        : "border-[rgba(238,240,245,0.12)] light:border-[rgba(17,24,39,0.14)] focus:border-primary-400 light:focus:border-primary-600"
     }`;
 
   return (
-    <section id="contact" className="section-padding bg-surface-900/50 light:bg-surface-50">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <section
+      id="contact"
+      className="section-padding border-t border-[rgba(238,240,245,0.06)] light:border-[rgba(17,24,39,0.08)]"
+    >
+      <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
         <SectionHeading
-          title="Get In Touch"
-          subtitle="Have a question or want to work together? Let's connect!"
+          title="Contact"
+          subtitle="Have a question or want to work together? Send a message."
         />
 
-        <div className="grid lg:grid-cols-2 gap-12 max-w-5xl mx-auto">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-12">
           {/* Contact Form */}
           <motion.div
-            initial={{ opacity: 0, x: -30 }}
-            whileInView={{ opacity: 1, x: 0 }}
+            initial={{ opacity: 0, y: 12 }}
+            whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            transition={{ duration: 0.5 }}
+            transition={{ duration: 0.4, ease: EASE }}
           >
             <form onSubmit={handleSubmit} className="space-y-5" noValidate>
               {/* Formspree honeypot field for bot protection */}
@@ -186,7 +191,7 @@ export default function Contact() {
                 name="_gotcha"
                 value={formData._gotcha}
                 onChange={handleChange}
-                style={{ display: "none" }}
+                className="hidden"
                 tabIndex={-1}
                 autoComplete="off"
                 aria-hidden="true"
@@ -195,9 +200,9 @@ export default function Contact() {
               <div>
                 <label
                   htmlFor="contact-name"
-                  className="block text-sm font-medium text-surface-300 light:text-surface-700 mb-2"
+                  className="block text-sm font-medium text-surface-300 light:text-surface-700 mb-1.5"
                 >
-                  Your Name
+                  Name
                 </label>
                 <input
                   id="contact-name"
@@ -206,16 +211,16 @@ export default function Contact() {
                   value={formData.name}
                   onChange={handleChange}
                   disabled={status === "sending"}
-                  placeholder="John Doe"
+                  placeholder="Your name"
                   className={inputClasses("name")}
                   autoComplete="name"
                   aria-invalid={Boolean(errors.name)}
                   aria-describedby={errors.name ? "contact-name-error" : undefined}
                 />
                 {errors.name && (
-                  <p id="contact-name-error" className="mt-1.5 text-xs text-red-400 flex items-center gap-1">
-                    <AlertCircle size={12} />
-                    {errors.name}
+                  <p id="contact-name-error" className="mt-1.5 text-xs text-red-400 light:text-red-600 flex items-center gap-1.5">
+                    <AlertCircle size={13} strokeWidth={1.5} aria-hidden="true" />
+                    <span>{errors.name}</span>
                   </p>
                 )}
               </div>
@@ -223,9 +228,9 @@ export default function Contact() {
               <div>
                 <label
                   htmlFor="contact-email"
-                  className="block text-sm font-medium text-surface-300 light:text-surface-700 mb-2"
+                  className="block text-sm font-medium text-surface-300 light:text-surface-700 mb-1.5"
                 >
-                  Your Email
+                  Email
                 </label>
                 <input
                   id="contact-email"
@@ -234,30 +239,30 @@ export default function Contact() {
                   value={formData.email}
                   onChange={handleChange}
                   disabled={status === "sending"}
-                  placeholder="john@example.com"
+                  placeholder="you@example.com"
                   className={inputClasses("email")}
                   autoComplete="email"
                   aria-invalid={Boolean(errors.email)}
                   aria-describedby={errors.email ? "contact-email-error" : undefined}
                 />
                 {errors.email && (
-                  <p id="contact-email-error" className="mt-1.5 text-xs text-red-400 flex items-center gap-1">
-                    <AlertCircle size={12} />
-                    {errors.email}
+                  <p id="contact-email-error" className="mt-1.5 text-xs text-red-400 light:text-red-600 flex items-center gap-1.5">
+                    <AlertCircle size={13} strokeWidth={1.5} aria-hidden="true" />
+                    <span>{errors.email}</span>
                   </p>
                 )}
               </div>
 
               <div>
-                <div className="flex justify-between items-center mb-2">
+                <div className="flex justify-between items-center mb-1.5">
                   <label
                     htmlFor="contact-message"
                     className="block text-sm font-medium text-surface-300 light:text-surface-700"
                   >
-                    Your Message
+                    Message
                   </label>
                   {formData.message.length > 0 && (
-                    <span className="text-xs text-surface-500 light:text-surface-400">
+                    <span className="font-mono text-xs tabular-nums text-surface-500 light:text-surface-600">
                       {formData.message.trim().length} chars
                     </span>
                   )}
@@ -268,16 +273,16 @@ export default function Contact() {
                   value={formData.message}
                   onChange={handleChange}
                   disabled={status === "sending"}
-                  placeholder="Tell me about your project, idea, or just say hello..."
+                  placeholder="Tell me about your project or question."
                   rows={5}
                   className={`${inputClasses("message")} resize-none`}
                   aria-invalid={Boolean(errors.message)}
                   aria-describedby={errors.message ? "contact-message-error" : undefined}
                 />
                 {errors.message && (
-                  <p id="contact-message-error" className="mt-1.5 text-xs text-red-400 flex items-center gap-1">
-                    <AlertCircle size={12} />
-                    {errors.message}
+                  <p id="contact-message-error" className="mt-1.5 text-xs text-red-400 light:text-red-600 flex items-center gap-1.5">
+                    <AlertCircle size={13} strokeWidth={1.5} aria-hidden="true" />
+                    <span>{errors.message}</span>
                   </p>
                 )}
               </div>
@@ -285,17 +290,18 @@ export default function Contact() {
               {/* Status alerts */}
               {status === "success" && (
                 <motion.div
-                  initial={{ opacity: 0, y: -6 }}
+                  initial={{ opacity: 0, y: -4 }}
                   animate={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 0.2, ease: EASE }}
                   role="status"
                   aria-live="polite"
-                  className="p-4 rounded-xl bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 text-sm flex items-start gap-3"
+                  className="p-4 rounded-lg bg-emerald-500/10 light:bg-emerald-50 border border-emerald-500/30 light:border-emerald-200 text-sm flex items-start gap-3"
                 >
-                  <CheckCircle size={18} className="shrink-0 mt-0.5 text-emerald-400" />
+                  <CheckCircle size={16} strokeWidth={1.5} className="shrink-0 mt-0.5 text-emerald-400 light:text-emerald-700" aria-hidden="true" />
                   <div>
-                    <p className="font-semibold text-emerald-300">Message sent successfully!</p>
-                    <p className="text-xs text-emerald-400/90 mt-0.5 leading-relaxed">
-                      {statusMessage || "Thank you for reaching out! I will get back to you shortly."}
+                    <p className="font-medium text-emerald-300 light:text-emerald-900">Message sent</p>
+                    <p className="text-xs text-emerald-400 light:text-emerald-800 mt-0.5 leading-relaxed">
+                      {statusMessage || "I will get back to you shortly."}
                     </p>
                   </div>
                 </motion.div>
@@ -303,118 +309,104 @@ export default function Contact() {
 
               {status === "error" && (
                 <motion.div
-                  initial={{ opacity: 0, y: -6 }}
+                  initial={{ opacity: 0, y: -4 }}
                   animate={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 0.2, ease: EASE }}
                   role="alert"
                   aria-live="assertive"
-                  className="p-4 rounded-xl bg-red-500/10 border border-red-500/30 text-red-400 text-sm flex items-start gap-3"
+                  className="p-4 rounded-lg bg-red-500/10 light:bg-red-50 border border-red-500/30 light:border-red-200 text-sm flex items-start gap-3"
                 >
-                  <AlertCircle size={18} className="shrink-0 mt-0.5 text-red-400" />
+                  <AlertCircle size={16} strokeWidth={1.5} className="shrink-0 mt-0.5 text-red-400 light:text-red-700" aria-hidden="true" />
                   <div>
-                    <p className="font-semibold text-red-300">Unable to send message</p>
-                    <p className="text-xs text-red-400/90 mt-0.5 leading-relaxed">
-                      {statusMessage || "Please check your network and try again, or reach out via email directly."}
+                    <p className="font-medium text-red-300 light:text-red-900">Unable to send message</p>
+                    <p className="text-xs text-red-400 light:text-red-800 mt-0.5 leading-relaxed">
+                      {statusMessage || "Check your connection and try again, or email directly."}
                     </p>
                   </div>
                 </motion.div>
               )}
 
-              <RadialRevealButton
+              <button
                 type="submit"
                 disabled={status === "sending"}
-                showText
-                fill={status === "error" ? "#ef4444" : status === "success" ? "#10b981" : "#6366f1"}
-                textColor="#ffffff"
-                hoverFill="#ffffff"
-                hoverTextColor={status === "error" ? "#ef4444" : status === "success" ? "#10b981" : "#6366f1"}
-                border={{
-                  borderWidth: 2,
-                  borderStyle: "solid",
-                  borderColor: status === "error" ? "#ef4444" : status === "success" ? "#10b981" : "#6366f1",
-                }}
-                padding="14px 24px"
-                rounded={12}
-                style={{ width: "100%", fontSize: "0.875rem", fontWeight: 600 }}
+                className="btn-primary w-full inline-flex items-center justify-center gap-2 px-5 py-3 text-sm font-medium rounded-lg transition-colors cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed"
               >
                 {status === "sending" ? (
                   <>
-                    <div className="w-4 h-4 border-2 border-current border-t-transparent rounded-full animate-spin inline-block mr-2" />
-                    Sending Message...
+                    <Loader2 size={16} strokeWidth={1.5} className="animate-spin" aria-hidden="true" />
+                    <span>Sending...</span>
                   </>
                 ) : status === "success" ? (
                   <>
-                    <CheckCircle size={16} className="inline mr-2" />
-                    Message Sent!
+                    <CheckCircle size={16} strokeWidth={1.5} aria-hidden="true" />
+                    <span>Sent</span>
                   </>
                 ) : status === "error" ? (
                   <>
-                    <RefreshCw size={16} className="inline mr-2" />
-                    Try Again
+                    <RefreshCw size={16} strokeWidth={1.5} aria-hidden="true" />
+                    <span>Try again</span>
                   </>
                 ) : (
                   <>
-                    <Send size={16} className="inline mr-2" />
-                    Send Message
+                    <Send size={15} strokeWidth={1.5} aria-hidden="true" />
+                    <span>Send message</span>
                   </>
                 )}
-              </RadialRevealButton>
+              </button>
             </form>
           </motion.div>
 
-
           {/* Contact Info */}
           <motion.div
-            initial={{ opacity: 0, x: 30 }}
-            whileInView={{ opacity: 1, x: 0 }}
+            initial={{ opacity: 0, y: 12 }}
+            whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            transition={{ duration: 0.5 }}
+            transition={{ duration: 0.4, delay: 0.06, ease: EASE }}
             className="space-y-6"
           >
             <div>
-              <h3 className="text-lg font-bold text-surface-100 light:text-surface-800 mb-2">
-                Let&apos;s talk about everything!
+              <h3 className="font-display text-lg font-medium text-surface-100 light:text-surface-900 mb-2">
+                Open to opportunities
               </h3>
-              <p className="text-sm text-surface-400 light:text-surface-600 leading-relaxed">
-                Feel free to reach out to me for opportunities, collaborations,
-                open source contributions, or just to say hello. I&apos;m always
-                open to discussing new projects and creative ideas.
+              <p className="text-sm text-surface-400 light:text-surface-600 leading-relaxed max-w-md">
+                Reach out for internships, collaborations, open-source work, or
+                technical discussions. Email is usually the fastest way to reach me.
               </p>
             </div>
 
-            <div className="space-y-4">
-              {contactInfo.map((item, index) => (
-                <motion.div
-                  key={item.label}
-                  initial={{ opacity: 0, y: 10 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ delay: index * 0.1 }}
-                  className="flex items-center gap-4 p-4 rounded-xl card-dark group hover:border-primary-500/30 transition-colors"
-                >
-                  <div className="p-2.5 rounded-lg bg-primary-500/10 text-primary-400 group-hover:bg-primary-500/20 transition-colors shrink-0">
-                    <item.icon size={18} />
+            <div className="space-y-3">
+              {contactInfo.map((item) => {
+                const Icon = item.icon;
+                return (
+                  <div
+                    key={item.label}
+                    className="flex items-center gap-4 p-4 rounded-xl card-dark"
+                  >
+                    <div className="w-9 h-9 rounded-lg border border-[rgba(238,240,245,0.1)] light:border-[rgba(17,24,39,0.1)] bg-surface-800/70 light:bg-surface-50 flex items-center justify-center text-surface-300 light:text-surface-700 shrink-0">
+                      <Icon size={16} strokeWidth={1.5} aria-hidden="true" />
+                    </div>
+                    <div className="min-w-0">
+                      <p className="text-xs font-medium text-surface-500 light:text-surface-600">
+                        {item.label}
+                      </p>
+                      {item.href ? (
+                        <a
+                          href={item.href}
+                          target={item.label !== "Email" ? "_blank" : undefined}
+                          rel={item.label !== "Email" ? "noopener noreferrer" : undefined}
+                          className="text-sm text-surface-100 light:text-surface-900 hover:text-primary-400 light:hover:text-primary-600 transition-colors break-words inline-block py-0.5"
+                        >
+                          {item.value}
+                        </a>
+                      ) : (
+                        <span className="text-sm text-surface-100 light:text-surface-900 break-words">
+                          {item.value}
+                        </span>
+                      )}
+                    </div>
                   </div>
-                  <div>
-                    <p className="text-xs text-surface-500 light:text-surface-400 font-medium uppercase tracking-wider">
-                      {item.label}
-                    </p>
-                    {item.href ? (
-                      <a
-                        href={item.href}
-                        target={item.label !== "Email" ? "_blank" : undefined}
-                        rel={item.label !== "Email" ? "noopener noreferrer" : undefined}
-                        className="text-sm text-surface-200 light:text-surface-700 hover:text-primary-400 transition-colors break-all"
-                      >
-                        {item.value}
-                      </a>
-                    ) : (
-                      <span className="text-sm text-surface-200 light:text-surface-700 break-words">
-                        {item.value}
-                      </span>
-                    )}
-                  </div>
-                </motion.div>
-              ))}
+                );
+              })}
             </div>
           </motion.div>
         </div>

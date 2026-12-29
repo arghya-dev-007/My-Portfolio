@@ -5,10 +5,29 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
+  <!-- Prevent flash of wrong theme before React mounts -->
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem("portfolio-theme");
+        var root = document.documentElement;
+        if (saved === "light") {
+          root.classList.add("light");
+          root.classList.remove("dark");
+        } else {
+          root.classList.add("dark");
+          root.classList.remove("light");
+        }
+      } catch (e) {
+        // Ignore storage errors
+      }
+    })();
+  </script>
+
   <!-- SEO Meta -->
-  <title>Arghya.</title>
+  <title>Arghya Bera — Software Developer Portfolio</title>
   <meta name="description"
-    content="Personal portfolio of Arghya Bera — Computer Science student and aspiring software developer. Explore my projects, skills, and experience." />
+    content="Personal portfolio of Arghya Bera — Computer Science student and aspiring software developer. Explore projects, skills, and open source work." />
   <meta name="author" content="Arghya Bera" />
   <meta name="keywords"
     content="Arghya Bera, portfolio, developer, computer science, software engineer, React, Java, Python" />
@@ -16,7 +35,7 @@
   <!-- Open Graph -->
   <meta property="og:title" content="Arghya Bera — Developer Portfolio" />
   <meta property="og:description"
-    content="Computer Science student and aspiring software developer. Explore my projects, skills, and experience." />
+    content="Computer Science student and aspiring software developer. Explore projects, skills, and open source work." />
   <meta property="og:type" content="website" />
   <meta property="og:locale" content="en_US" />
 
@@ -28,12 +47,13 @@
   <!-- Favicon -->
   <link rel="icon" type="image/png" href="/arghya_icon_01.png" />
 
-
-  <!-- Google Fonts: Inter & Caveat -->
+  <!-- Google Fonts: Instrument Sans, Inter, JetBrains Mono -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400..700&family=Inter:wght@300;400;500;600;700;800&display=swap"
-    rel="stylesheet" />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@500;600&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap"
+    rel="stylesheet"
+  />
 </head>
 
 <body>

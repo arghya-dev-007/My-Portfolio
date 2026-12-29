@@ -2,6 +2,8 @@ import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { ArrowUp } from "lucide-react";
 
+const EASE = [0.22, 1, 0.36, 1];
+
 export default function ScrollToTop() {
   const [isVisible, setIsVisible] = useState(false);
 
@@ -22,14 +24,16 @@ export default function ScrollToTop() {
     <AnimatePresence>
       {isVisible && (
         <motion.button
-          initial={{ opacity: 0, scale: 0.5 }}
-          animate={{ opacity: 1, scale: 1 }}
-          exit={{ opacity: 0, scale: 0.5 }}
+          type="button"
+          initial={{ opacity: 0, y: 8 }}
+          animate={{ opacity: 1, y: 0 }}
+          exit={{ opacity: 0, y: 8 }}
+          transition={{ duration: 0.2, ease: EASE }}
           onClick={scrollToTop}
-          className="fixed bottom-6 right-6 z-50 p-3 rounded-full gradient-bg text-white shadow-lg shadow-primary-500/25 hover:shadow-primary-500/40 transition-shadow cursor-pointer"
+          className="fixed bottom-5 right-5 z-40 w-11 h-11 inline-flex items-center justify-center rounded-lg bg-surface-900 light:bg-white border border-[rgba(238,240,245,0.14)] light:border-[rgba(17,24,39,0.14)] text-surface-200 light:text-surface-800 hover:bg-surface-800 light:hover:bg-surface-50 transition-colors cursor-pointer"
           aria-label="Scroll to top"
         >
-          <ArrowUp size={20} />
+          <ArrowUp size={18} strokeWidth={1.5} aria-hidden="true" />
         </motion.button>
       )}
     </AnimatePresence>

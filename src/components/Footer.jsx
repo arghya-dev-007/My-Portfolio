@@ -1,4 +1,4 @@
-import { Mail, Heart } from "lucide-react";
+import { Mail } from "lucide-react";
 import { GithubIcon, LinkedinIcon } from "./Icons";
 import { navLinks } from "../data/navigation";
 import { personalInfo } from "../data/personalInfo";
@@ -13,34 +13,33 @@ export default function Footer() {
   ];
 
   return (
-    <footer className="border-t border-surface-800 light:border-surface-200 bg-surface-950 light:bg-white">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
-        <div className="grid md:grid-cols-3 gap-8">
+    <footer className="border-t border-[rgba(238,240,245,0.08)] light:border-[rgba(17,24,39,0.09)] bg-surface-950 light:bg-white">
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-12 pb-20 sm:pb-10">
+        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-8">
           {/* Brand */}
           <div>
             <a
               href="#home"
-              className="text-xl font-bold gradient-text hover:opacity-80 transition-opacity"
+              className="font-display text-lg font-semibold text-surface-100 light:text-surface-900 hover:text-primary-400 light:hover:text-primary-600 transition-colors inline-block py-1"
             >
-              &lt;{personalInfo.firstName} /&gt;
+              {personalInfo.name}
             </a>
-            <p className="mt-3 text-sm text-surface-400 light:text-surface-600 leading-relaxed max-w-xs">
-              {personalInfo.role}. Passionate about building impactful software
-              and contributing to the developer community.
+            <p className="mt-2 text-sm text-surface-400 light:text-surface-600 leading-relaxed max-w-xs">
+              {personalInfo.role} based in {personalInfo.location}.
             </p>
           </div>
 
-          {/* Quick Links */}
+          {/* Navigation */}
           <div>
-            <h4 className="text-sm font-semibold text-surface-200 light:text-surface-800 uppercase tracking-wider mb-4">
-              Quick Links
-            </h4>
-            <ul className="space-y-2">
-              {navLinks.slice(0, 6).map((link) => (
+            <h3 className="text-sm font-medium text-surface-200 light:text-surface-900 mb-3">
+              Navigation
+            </h3>
+            <ul className="grid grid-cols-2 gap-x-4 gap-y-0.5 max-w-xs">
+              {navLinks.map((link) => (
                 <li key={link.name}>
                   <a
                     href={link.href}
-                    className="text-sm text-surface-400 light:text-surface-600 hover:text-primary-400 transition-colors"
+                    className="inline-flex py-1.5 text-sm text-surface-400 light:text-surface-600 hover:text-surface-100 light:hover:text-surface-900 transition-colors"
                   >
                     {link.name}
                   </a>
@@ -51,44 +50,36 @@ export default function Footer() {
 
           {/* Social */}
           <div>
-            <h4 className="text-sm font-semibold text-surface-200 light:text-surface-800 uppercase tracking-wider mb-4">
+            <h3 className="text-sm font-medium text-surface-200 light:text-surface-900 mb-3">
               Connect
-            </h4>
-            <div className="flex gap-3">
-              {socialLinks.map((social) => (
-                <a
-                  key={social.label}
-                  href={social.href}
-                  target={social.label !== "Email" ? "_blank" : undefined}
-                  rel={social.label !== "Email" ? "noopener noreferrer" : undefined}
-                  className="p-2.5 rounded-lg bg-surface-800/50 light:bg-surface-100 border border-surface-700/50 light:border-surface-200 text-surface-400 light:text-surface-600 hover:text-primary-400 hover:border-primary-500/30 transition-colors"
-                  aria-label={social.label}
-                >
-                  <social.icon size={18} />
-                </a>
-              ))}
-            </div>
-
-            <div className="mt-4">
-              <a
-                href={personalInfo.resumeUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-sm text-primary-400 hover:text-primary-300 transition-colors"
-              >
-                Download Resume →
-              </a>
+            </h3>
+            <div className="flex items-center gap-2">
+              {socialLinks.map((social) => {
+                const Icon = social.icon;
+                return (
+                  <a
+                    key={social.label}
+                    href={social.href}
+                    target={social.label !== "Email" ? "_blank" : undefined}
+                    rel={social.label !== "Email" ? "noopener noreferrer" : undefined}
+                    className="w-10 h-10 inline-flex items-center justify-center rounded-lg bg-surface-900 light:bg-surface-50 border border-[rgba(238,240,245,0.1)] light:border-[rgba(17,24,39,0.1)] text-surface-400 light:text-surface-600 hover:text-surface-100 light:hover:text-surface-900 hover:border-[rgba(238,240,245,0.2)] light:hover:border-[rgba(17,24,39,0.2)] transition-colors"
+                    aria-label={social.label}
+                  >
+                    <Icon size={17} />
+                  </a>
+                );
+              })}
             </div>
           </div>
         </div>
 
         {/* Bottom bar */}
-        <div className="mt-10 pt-6 border-t border-surface-800/50 light:border-surface-200 flex flex-col sm:flex-row items-center justify-between gap-4">
-          <p className="text-sm text-surface-500 light:text-surface-400">
-            © {currentYear} {personalInfo.name}. All rights reserved.
+        <div className="mt-10 pt-6 border-t border-[rgba(238,240,245,0.06)] light:border-[rgba(17,24,39,0.08)] flex flex-col sm:flex-row items-center justify-between gap-2">
+          <p className="font-mono text-xs text-surface-500 light:text-surface-600 tabular-nums">
+            © {currentYear} {personalInfo.name}
           </p>
-          <p className="text-sm text-surface-500 light:text-surface-400 flex items-center gap-1.5">
-            Built with <Heart size={14} className="text-red-400" fill="currentColor" /> using React
+          <p className="text-xs text-surface-500 light:text-surface-600">
+            React &amp; Tailwind CSS
           </p>
         </div>
       </div>
